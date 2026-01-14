@@ -14,9 +14,7 @@ class Launcher:
                                   "restart": Self.Restart,
                                   "exit": Self.Exit,
                                   "stop": Self.Stop,
-                                  "//": Self.Emergency_Stop,
-                                  "clear logs": Self.Clear_Logs,
-                                  "clear": Self.Clear_Lines}
+                                  "//": Self.Emergency_Stop}
         
         Self.Read_User_Settings()
         Self.Read_Key_File()
@@ -99,15 +97,3 @@ class Launcher:
             print("Discord bot stopped")
             Self.Bot = Self.Bot.kill()
             exit()
-
-
-    def Clear_Logs(Self):
-        for File in glob("Source\\Logs\\*.log"):
-            try:
-                remove(File)
-            except OSError:
-                print("Error removing log files for some reason")
-
-    
-    def Clear_Lines(Self):
-        system("cls")
